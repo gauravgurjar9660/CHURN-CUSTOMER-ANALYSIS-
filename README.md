@@ -6,7 +6,10 @@ Starting from a messy 20,200-row customer file, I cleaned it in Python, loaded i
 
 Pipeline: Python (generate + clean) → MySQL (business queries) → Power BI (dashboard)
 
-<!-- Add 1-2 dashboard screenshots here, e.g. ![Dashboard](images/dashboard.png) -->
+<img width="1192" height="777" alt="update churn customer dashboard" src="https://github.com/user-attachments/assets/c85bd2e0-cc85-435c-9323-c8c1cf83f74f" />
+<img width="1220" height="766" alt="part3 churn dashboard" src="https://github.com/user-attachments/assets/f8835497-a08e-43ff-8526-b4c59e5f6da3" />
+<img width="1135" height="687" alt="part2 churndashboard" src="https://github.com/user-attachments/assets/92a6381f-7582-4568-a3dd-f71d9093c77d" />
+
 The short version
 	
 Customers analysed	20,000
@@ -26,7 +29,7 @@ Satisfaction score	1 to 3	~43%	4 to 10	17% to 20%
 Complaints	4 or more	~44%	0 to 3	24% to 25%
 Days since last login	More than 20	36%	20 or fewer	~22%
 
-Some details worth pointing out:
+### Some details worth pointing out:
 
 Satisfaction has a cliff, not a slope. Scores 1, 2 and 3 all churn at 42% to 44%. Scores 4 through 10 are all flat at 17% to 20%. A score of 3 and a score of 4 are very different customers.
 Complaints have a cliff too. Churn stays near 25% up to 3 complaints and jumps to about 44% at the 4th.
@@ -40,7 +43,7 @@ SQL analysis (MySQL)
 
 After cleaning, I loaded clean_churn_data.csv into a MySQL table (churn_customer) with LOAD DATA LOCAL INFILE and wrote 26 queries in sql/business_queries.sql, each one answering a plain business question. I used CASE WHEN to build customer segments and CTEs to calculate churn rates by group.
 
-Business question	Technique	Result
+### Business question	Technique	Result
 How many customers and how many churned?	COUNT, filter	20,000 customers, 5,223 churned
 What is the overall churn rate?	CTE + conditional SUM	26.1%
 How much revenue did churn cost?	SUM with filter	₹235.4M lifetime billed
@@ -68,7 +71,7 @@ These 53 customers have paid ₹2.37M so far and bill ₹69,513 a month (about �
 
 The SQL results match the Python and Power BI numbers (same 26.1% churn rate, same ₹235.4M, same 53 customers), which is how I checked that all three tools agree.
 
-Dashboard (Power BI)
+## Dashboard (Power BI)
 
 Five pages, all built on one cleaned table:
 
@@ -83,7 +86,7 @@ Risk list. An active customer is high-risk when satisfaction is below 4, complai
 
 Main DAX measures: churn_rate, total_customers, churn_customer, Total_revenue, revenue_lost, high_risk_customers, future revenue loss, plus calculated columns for risk category, complaint group, satisfaction group and login activity group.
 
-The data
+## The data
 
 The dataset is synthetic. I generated it myself (create_customer_churn_data.ipynb) so I could control the churn logic and plant realistic data-quality problems to clean. Customers get a base 5% churn probability that rises for monthly contracts, high complaints, low satisfaction and long inactivity.
 
@@ -93,7 +96,7 @@ Columns (19): Customer_ID, Gender, Age, City, Tenure_Months, Contract_Type, Mont
 
 Data cleaning (20,200 rows in, 20,000 rows out)
 
-I injected the problems on purpose, then fixed each one:
+### I injected the problems on purpose, then fixed each one:
 
 Problem in raw data	Count	Fix
 Duplicate customers	200	Dropped, keeping the first row per Customer_ID
